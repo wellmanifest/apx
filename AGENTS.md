@@ -1,19 +1,20 @@
 # AGENTS.md
 
-This repository follows the `wellmanifest/new-project` policy-as-code standard.
+<!-- wellmanifest:source-links:v1 -->
+## Managed standard sources
 
 - Repository: `wellmanifest/apx`
-- Purpose: Standard for Autonomous Application Packs (APX) composition and lifecycle
-- Standard ID: `urn:wellmanifest:spec:apx:v1`
+- Local adoption manifest: [.governance/manifest.json](.governance/manifest.json)
+- Host contract: [.governance/agent-hosts.json](.governance/agent-hosts.json)
 
-## Autonomous Agent Instructions
+<!-- end wellmanifest:source-links:v1 -->
 
-1. **Ticket Allocation**: All changes must be allocated through `./project/new-ticket.sh`.
-2. **Worktree Isolation**: Work exclusively within isolated worktrees (`.worktrees/ticket-*`). Never commit directly to `main`.
-3. **Zero Duplication Principle**: Do not duplicate standards. APX is a composition pack that delegates to:
-   - `wellmanifest/docs` for documentation documents
-   - `wellmanifest/usermanual` for CQRS API surfaces
-   - `wellmanifest/logs` for JSONL event logging
-   - `wellmanifest/ssot` for single source of truth configurations
-   - `wellmanifest/wellman` for cryptographic execution receipts
-4. **Verification**: Run `pytest -v` to ensure all conformance checks and tests pass.
+This repository follows the `wellmanifest/new-project` policy-as-code standard.
+Fail-closed. Do not write code until this contract is followed.
+
+1. Read `AGENTS.md` and `.governance/manifest.json`.
+2. Allocate tickets only through `./project/new-ticket.sh`. Never commit on `main` or a dirty primary checkout.
+3. Work in a canonical worktree v5 (`.worktrees/ticket-NNN--slug`).
+4. Stay inside that ticket's `intent.json` `allowedPaths`.
+5. Put every final result in the owning repository through its ticket: reports and analyses under `docs/` per `wellmanifest/docs`, error runbooks under `errors/` per `wellmanifest/logs`, and runtime leases under `.subactor/leases/`. Never leave outputs or state only in `~/.local/state`, `/tmp`, or scratchpads.
+6. Run `./project/governance-check.sh` before claiming done.
