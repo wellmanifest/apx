@@ -1,0 +1,23 @@
+{
+  "artifactSha256": "sha256:7a62cef244641191af1da41626831163dace2425b0515582aa565bfd37abfff2",
+  "entryCount": 1,
+  "extraArtifacts": [
+    {
+      "artifactSha256": "sha256:bc0d8cd1fa14df1027add32aa960769ec357d169e5013b62be492f5bd1c4bff2",
+      "format": "toon@1",
+      "path": "examples/minimal-app/generated/dockuri.toon"
+    }
+  ],
+  "generator": {
+    "name": "wellmanifest-registry",
+    "version": "0.1.0"
+  },
+  "projectionId": "APX_DOCKURI_V1",
+  "schema": "wellmanifest.registry/sidecar/v1",
+  "semanticSha256": "sha256:1eb3c1d59d08a8238288ae5720451c9d014c28f90668c5769eda550059e056cc",
+  "source": "examples/minimal-app/dockuri.registry.policy",
+  "specSha256": "sha256:457c0238a2105fb2273bd62e966e37d7868bfcbb7222d62d808d40256fc3f08f",
+  "target": "examples/minimal-app/generated/dockuri.projection.json",
+  "targetFormat": "repo-json@1",
+  "targetSchema": "wellmanifest.mcp/registry/v1"
+}
