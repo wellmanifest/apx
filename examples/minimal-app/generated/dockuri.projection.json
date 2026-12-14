@@ -1,0 +1,26 @@
+{
+  "authority": "catalog_only_no_execution_grant",
+  "entries": [
+    {
+      "content_sha256": "sha256:17c1262c904fa2c2b137698565dd6db428f4e49b0b2004fc99f704f20ccfeaaf",
+      "desc": "Pobranie stanu i wskaźników KPI aplikacji minimal-demo w odseparowanym kontenerze",
+      "effects": [
+        "unknown"
+      ],
+      "id": "proc://wellapx/minimal-demo/status/v1",
+      "source_id": "APX_DOCKURI",
+      "source_kind": "uri-function",
+      "source_path": "examples/minimal-app/dockuri.json",
+      "uri": "proc://wellapx/minimal-demo/status/v1"
+    }
+  ],
+  "entry_count": 1,
+  "generated_by": "wellmanifest-registry/0.1.0",
+  "grants_execution_authority": false,
+  "projection_id": "APX_DOCKURI_V1",
+  "schema": "wellmanifest.registry/projection/v1",
+  "source_dsl": "examples/minimal-app/dockuri.registry.policy",
+  "spec_sha256": "sha256:457c0238a2105fb2273bd62e966e37d7868bfcbb7222d62d808d40256fc3f08f",
+  "target_schema": "wellmanifest.mcp/registry/v1",
+  "ttl": null
+}

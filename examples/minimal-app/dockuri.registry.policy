@@ -1,0 +1,30 @@
+DOCUMENT WELLMANIFEST_APX_DOCKURI
+VERSION 1
+LANGUAGE EN
+MODE STRICT
+PURPOSE "Declarative Policy DSL v1.1 registry rules for wellmanifest/apx minimal-app dockuri manifest"
+POLICY "wellmanifest.registry/policy/v1"
+
+SOURCE APX_DOCKURI
+  KIND = "uri-function"
+  ADAPTER = "json-entries@v1"
+  ROOTS = ["examples/minimal-app/dockuri.json"]
+  SYMLINKS = "forbid"
+  PIN_MODE = "content-sha256"
+END
+
+PROJECTION APX_DOCKURI_V1
+  SCHEMA = "wellmanifest.mcp/registry/v1"
+  FORMAT = "repo-json@1"
+  OUTPUT = "examples/minimal-app/generated/dockuri.projection.json"
+  ALSO_EMIT = ["toon@1"]
+  SORT_BY = ["uri"]
+END
+
+RULE REG-SEC-001 TYPE FORBIDDEN
+WHEN ENTRY.HAS_SECRET_LITERAL = TRUE OR ENTRY.IS_SYMLINK = TRUE
+FORBID INCLUDE
+
+RULE REG-PROC-001 TYPE REQUIRED
+WHEN ENTRY.URI STARTS_WITH "proc://"
+DO INCLUDE TARGET = APX_DOCKURI_V1

@@ -1,0 +1,3 @@
+# wellmanifest.registry/toon@1 projection=APX_DOCKURI_V1 schema=wellmanifest.mcp/registry/v1
+entries[1]{id,uri,source_kind,effects}:
+  proc://wellapx/minimal-demo/status/v1,proc://wellapx/minimal-demo/status/v1,uri-function,unknown
